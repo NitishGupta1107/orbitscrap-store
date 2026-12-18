@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useStore } from '../store/StoreContext.jsx'
 import { formatDateTime, formatWeekday, rupee } from '../lib/money.js'
 import { navigate } from '../router.js'
@@ -11,7 +12,16 @@ const BITS = Array.from({ length: 18 }, (_, i) => {
 export default function Success() {
   const { state, dispatch } = useStore()
   const o = state.order
+  const [shared, setShared] = useState('')
   if (!o) return null
+  const share = async () => {
+    const text = [`ORBITSCRAP order ${o.id}`, `Paid ${rupee(o.amount)} by ${o.method}`, `Placed ${formatDateTime(new Date(o.placedAt))}`, `Delivery ${formatWeekday(new Date(o.eta))}${o.slot ? `, ${o.slot}` : ""}`, ...o.items.map((i) => `${i.name} (${i.variant}) x ${i.qty}: ${rupee(i.price * i.qty)}`)].join("\n")
+    try {
+      if (navigator.share) { await navigator.share({ title: `Order ${o.id}`, text }); setShared("Shared") }
+      else { await navigator.clipboard.writeText(text); setShared("Receipt copied") }
+    } catch { setShared("") }
+    setTimeout(() => setShared(""), 2000)
+  }
   const done = () => { dispatch({ type: 'finishOrder' }); navigate('/') }
   return (
     <div className="page" id="page" tabIndex={-1}>
@@ -34,7 +44,7 @@ export default function Success() {
             <div><dt>Order ID</dt><dd>{o.id}</dd></div>
             <div><dt>Payment method</dt><dd>{o.method}</dd></div>
             <div><dt>Placed on</dt><dd>{formatDateTime(new Date(o.placedAt))}</dd></div>
-            <div><dt>Estimated delivery</dt><dd>{formatWeekday(new Date(o.eta))}</dd></div>
+            <div><dt>Estimated delivery</dt><dd>{formatWeekday(new Date(o.eta))}{o.slot ? ` · ${o.slot}` : ""}</dd></div>
             <div><dt>Delivering to</dt><dd>{o.address.name}, {o.address.city} {o.address.pincode}</dd></div>
           </dl>
           <h2 style={{ fontSize: 16, margin: '16px 0 8px', textTransform: 'uppercase' }}>Items</h2>
@@ -46,6 +56,7 @@ export default function Success() {
         <div className="line__bar no-print" style={{ justifyContent: 'center', marginTop: 14 }}>
           <button type="button" className="btn" onClick={done}>Continue shopping</button>
           <button type="button" className="btn btn--ghost" onClick={() => window.print()}>Save receipt</button>
+          <button type="button" className="btn btn--ghost" onClick={share}>{shared || "Share receipt"}</button>
         </div>
       </div>
     </div>
