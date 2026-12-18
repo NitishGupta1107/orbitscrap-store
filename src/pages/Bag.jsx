@@ -32,6 +32,7 @@ export default function Bag() {
       <h1 className="title">Your bag <span className="mono" style={{ fontSize: '.4em' }}>({t.count})</span></h1>
       <div className="split">
         <section className="panel" aria-label="Items in your bag">
+          <h2 className="sr-only">Items in your bag</h2>
           {lines.map((l) => {
             const p = l.product
             return (

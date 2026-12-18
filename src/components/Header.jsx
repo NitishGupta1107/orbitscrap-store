@@ -24,9 +24,10 @@ export default function Header({ path }) {
           {STEPS.map(([p, l]) => (<span key={p} className={p === path ? 'is-now' : ''} aria-current={p === path ? 'step' : undefined}>{l}</span>))}
         </nav>
         <span className="header__sp" />
-        <a className="bagbtn" href="#/bag" aria-label={`Bag, ${n} ${n === 1 ? 'item' : 'items'}`}>
-          <span aria-hidden="true">Bag</span>
+        <a className="bagbtn" href="#/bag">
+          <span>Bag</span>
           <span ref={ref} className="bagbtn__n" aria-live="polite">{n}</span>
+          <span className="sr-only">{n === 1 ? 'item' : 'items'}</span>
         </a>
       </div>
     </header>

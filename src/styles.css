@@ -137,6 +137,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .pcard__img { position: relative; aspect-ratio: 1; overflow: hidden; }
 .gallery { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .gallery::-webkit-scrollbar { display: none; }
+.gallery:focus-visible { outline-offset: -4px; border-radius: 0; }
 .gallery__slide { flex: 0 0 100%; scroll-snap-align: start; height: 100%; }
 .pcard__img svg { width: 100%; height: 100%; transition: transform .5s ease; }
 .dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 0; }

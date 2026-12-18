@@ -106,6 +106,7 @@ export default function Listing() {
           <p className="count" aria-live="polite">{loading ? 'Loading the shelf…' : `${shown.length} ${shown.length === 1 ? 'item' : 'items'}`}</p>
         </section>
 
+        <h2 className="sr-only">Products</h2>
         {loading ? (
           <div className="grid" aria-busy="true" aria-label="Loading products">{Array.from({ length: 8 }, (_, i) => (<div key={i} className="skeleton" />))}</div>
         ) : shown.length === 0 ? (

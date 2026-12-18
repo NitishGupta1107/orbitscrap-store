@@ -26,7 +26,12 @@ export default function ProductCard({ product, wished, onToggleWish, onAdd }) {
           className="gallery"
           role="group"
           aria-roledescription="carousel"
-          aria-label={`${product.name} images`}
+          aria-label={`${product.name} images. Use the left and right arrow keys to change image.`}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(1) }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(0) }
+          }}
           onScroll={(e) => setView(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
         >
           {VIEWS.map((v) => (
@@ -35,7 +40,7 @@ export default function ProductCard({ product, wished, onToggleWish, onAdd }) {
         </div>
         <div className="dots">
           {VIEWS.map((v, i) => (
-            <button key={v} type="button" className="dots__btn" aria-label={`Show image ${i + 1} of ${VIEWS.length} for ${product.name}`} aria-current={view === i} onClick={() => go(i)} />
+            <button key={v} type="button" className="dots__btn" aria-label={`Show image ${i + 1} of ${VIEWS.length} for ${product.name}`} aria-current={view === i} tabIndex={-1} onClick={() => go(i)} />
           ))}
         </div>
         <span className="badge">−{discountPercent(product)}%</span>
