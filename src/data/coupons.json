@@ -1,0 +1,8 @@
+[
+  { "code": "WELCOME200", "title": "Welcome aboard", "description": "Flat ₹200 off your first haul.", "type": "flat", "value": 200, "minOrder": 1499, "expires": "2027-03-31", "terms": "One coupon per order. Cannot be combined with another coupon. Minimum order is counted after product discounts." },
+  { "code": "SAVE15", "title": "Fifteen percent, gone", "description": "15% off, up to ₹300.", "type": "percent", "value": 15, "maxDiscount": 300, "minOrder": 999, "expires": "2027-06-30", "terms": "Discount is capped at ₹300. One coupon per order. Minimum order is counted after product discounts." },
+  { "code": "FLAT100", "title": "Small hop", "description": "Flat ₹100 off on small orders.", "type": "flat", "value": 100, "minOrder": 599, "expires": "2027-01-31", "terms": "One coupon per order. Minimum order is counted after product discounts." },
+  { "code": "ORBIT10", "title": "Ten into orbit", "description": "10% off, up to ₹500.", "type": "percent", "value": 10, "maxDiscount": 500, "minOrder": 2000, "expires": "2027-02-28", "terms": "Discount is capped at ₹500. One coupon per order. Minimum order is counted after product discounts." },
+  { "code": "SPACEJUNK500", "title": "Big salvage", "description": "Flat ₹500 off big baskets.", "type": "flat", "value": 500, "minOrder": 4000, "expires": "2027-12-31", "terms": "One coupon per order. Minimum order is counted after product discounts." },
+  { "code": "NOVEMBER25", "title": "November meteor shower", "description": "25% off, up to ₹250.", "type": "percent", "value": 25, "maxDiscount": 250, "minOrder": 500, "expires": "2026-11-30", "terms": "This offer has ended." }
+]

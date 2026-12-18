@@ -1,0 +1,354 @@
+[
+ {
+  "id": "moon-dust-jar",
+  "brand": "LUNAR&CO",
+  "name": "Moon Dust Jar",
+  "category": "Decor",
+  "price": 499,
+  "mrp": 799,
+  "icon": "jar",
+  "variants": {
+   "label": "Size",
+   "options": [
+    "50 g",
+    "100 g",
+    "250 g"
+   ]
+  },
+  "art": [
+   "#c6ff3d",
+   "#6c4cff",
+   "#ffffff"
+  ]
+ },
+ {
+  "id": "dish-lamp",
+  "brand": "DEBRIS DEPT",
+  "name": "Satellite Dish Lamp",
+  "category": "Decor",
+  "price": 4299,
+  "mrp": 5999,
+  "icon": "dish",
+  "variants": {
+   "label": "Finish",
+   "options": [
+    "Titanium",
+    "Burnt gold"
+   ]
+  },
+  "art": [
+   "#ff5a1f",
+   "#111111",
+   "#c6ff3d"
+  ]
+ },
+ {
+  "id": "heat-coasters",
+  "brand": "SALVAGE LABS",
+  "name": "Re-entry Heat Shield Coasters",
+  "category": "Decor",
+  "price": 899,
+  "mrp": 1299,
+  "icon": "coaster",
+  "variants": {
+   "label": "Set of",
+   "options": [
+    "2",
+    "4",
+    "6"
+   ]
+  },
+  "art": [
+   "#6c4cff",
+   "#ff5a1f",
+   "#f4efe3"
+  ]
+ },
+ {
+  "id": "zero-g-hoodie",
+  "brand": "ORBITWEAR",
+  "name": "Zero-G Hoodie",
+  "category": "Apparel",
+  "price": 2499,
+  "mrp": 3999,
+  "icon": "tee",
+  "variants": {
+   "label": "Size",
+   "options": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  "art": [
+   "#c6ff3d",
+   "#111111",
+   "#ff5a1f"
+  ]
+ },
+ {
+  "id": "patch-cap",
+  "brand": "ORBITWEAR",
+  "name": "Mission Patch Cap",
+  "category": "Apparel",
+  "price": 699,
+  "mrp": 999,
+  "icon": "cap",
+  "variants": {
+   "label": "Colour",
+   "options": [
+    "Black",
+    "Lime",
+    "Orange"
+   ]
+  },
+  "art": [
+   "#ff5a1f",
+   "#c6ff3d",
+   "#111111"
+  ]
+ },
+ {
+  "id": "gravity-boots",
+  "brand": "VOID RUNNERS",
+  "name": "Gravity Boots",
+  "category": "Footwear",
+  "price": 7999,
+  "mrp": 12499,
+  "icon": "shoe",
+  "variants": {
+   "label": "Size",
+   "options": [
+    "UK 6",
+    "UK 7",
+    "UK 8",
+    "UK 9",
+    "UK 10"
+   ]
+  },
+  "art": [
+   "#111111",
+   "#ff5a1f",
+   "#c6ff3d"
+  ]
+ },
+ {
+  "id": "tread-slides",
+  "brand": "VOID RUNNERS",
+  "name": "Rover Tread Slides",
+  "category": "Footwear",
+  "price": 1499,
+  "mrp": 2199,
+  "icon": "slide",
+  "variants": {
+   "label": "Size",
+   "options": [
+    "UK 6",
+    "UK 7",
+    "UK 8",
+    "UK 9",
+    "UK 10"
+   ]
+  },
+  "art": [
+   "#c6ff3d",
+   "#6c4cff",
+   "#111111"
+  ]
+ },
+ {
+  "id": "meteorite-weight",
+  "brand": "NEBULA GOODS",
+  "name": "Meteorite Paperweight",
+  "category": "Decor",
+  "price": 1799,
+  "mrp": 2499,
+  "icon": "rock",
+  "variants": {
+   "label": "Weight",
+   "options": [
+    "100 g",
+    "250 g",
+    "500 g"
+   ]
+  },
+  "art": [
+   "#6c4cff",
+   "#c6ff3d",
+   "#f4efe3"
+  ]
+ },
+ {
+  "id": "astro-ice-cream",
+  "brand": "COSMIC KITCHEN",
+  "name": "Astronaut Ice-Cream Bits",
+  "category": "Snacks",
+  "price": 249,
+  "mrp": 349,
+  "icon": "pouch",
+  "variants": {
+   "label": "Flavour",
+   "options": [
+    "Strawberry",
+    "Vanilla",
+    "Neapolitan"
+   ]
+  },
+  "art": [
+   "#ff8fd1",
+   "#6c4cff",
+   "#ffffff"
+  ]
+ },
+ {
+  "id": "orbit-drink-mix",
+  "brand": "COSMIC KITCHEN",
+  "name": "Orbit Drink Mix",
+  "category": "Snacks",
+  "price": 329,
+  "mrp": 449,
+  "icon": "can",
+  "variants": {
+   "label": "Flavour",
+   "options": [
+    "Orange",
+    "Grape"
+   ]
+  },
+  "art": [
+   "#c6ff3d",
+   "#ff5a1f",
+   "#ffffff"
+  ]
+ },
+ {
+  "id": "hatch-clock",
+  "brand": "SALVAGE LABS",
+  "name": "Capsule Hatch Clock",
+  "category": "Decor",
+  "price": 3299,
+  "mrp": 4999,
+  "icon": "clock",
+  "variants": {
+   "label": "Colour",
+   "options": [
+    "Steel",
+    "Rust"
+   ]
+  },
+  "art": [
+   "#ff5a1f",
+   "#6c4cff",
+   "#f4efe3"
+  ]
+ },
+ {
+  "id": "nozzle-planter",
+  "brand": "DEBRIS DEPT",
+  "name": "Booster Nozzle Planter",
+  "category": "Decor",
+  "price": 1199,
+  "mrp": 1799,
+  "icon": "planter",
+  "variants": {
+   "label": "Size",
+   "options": [
+    "Small",
+    "Medium",
+    "Large"
+   ]
+  },
+  "art": [
+   "#c6ff3d",
+   "#111111",
+   "#ff5a1f"
+  ]
+ },
+ {
+  "id": "rover-comic",
+  "brand": "PULSAR PRESS",
+  "name": "Mars Rover Comic, Vol. 1",
+  "category": "Comics",
+  "price": 399,
+  "mrp": 499,
+  "icon": "book",
+  "variants": {
+   "label": "Edition",
+   "options": [
+    "Paperback",
+    "Hardcover"
+   ]
+  },
+  "art": [
+   "#6c4cff",
+   "#ff8fd1",
+   "#c6ff3d"
+  ]
+ },
+ {
+  "id": "junk-stickers",
+  "brand": "PULSAR PRESS",
+  "name": "Space Junk Sticker Pack",
+  "category": "Comics",
+  "price": 149,
+  "mrp": 249,
+  "icon": "stickers",
+  "variants": {
+   "label": "Pack of",
+   "options": [
+    "10",
+    "25",
+    "50"
+   ]
+  },
+  "art": [
+   "#ff8fd1",
+   "#c6ff3d",
+   "#111111"
+  ]
+ },
+ {
+  "id": "crater-candle",
+  "brand": "LUNAR&CO",
+  "name": "Crater Candle",
+  "category": "Decor",
+  "price": 799,
+  "mrp": 1199,
+  "icon": "candle",
+  "variants": {
+   "label": "Scent",
+   "options": [
+    "Ash",
+    "Regolith",
+    "Ozone"
+   ]
+  },
+  "art": [
+   "#111111",
+   "#ff5a1f",
+   "#f4efe3"
+  ]
+ },
+ {
+  "id": "star-tote",
+  "brand": "NEBULA GOODS",
+  "name": "Star-Map Tote",
+  "category": "Apparel",
+  "price": 999,
+  "mrp": 1499,
+  "icon": "tote",
+  "variants": {
+   "label": "Colour",
+   "options": [
+    "Midnight",
+    "Cream"
+   ]
+  },
+  "art": [
+   "#ff5a1f",
+   "#6c4cff",
+   "#f4efe3"
+  ]
+ }
+]
