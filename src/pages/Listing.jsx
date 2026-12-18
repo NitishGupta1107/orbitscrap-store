@@ -5,6 +5,7 @@ import VariantDialog from '../components/VariantDialog.jsx'
 import { discountPercent } from '../lib/pricing.js'
 
 let loadedOnce = false
+const WISH = '__wishlist'
 const CATEGORIES = ['All', ...new Set(products.map((p) => p.category))]
 const SORTS = [
   ['featured', 'Featured'],
@@ -39,13 +40,13 @@ export default function Listing() {
     const test = BANDS.find((b) => b[0] === band)[2]
     const q = query.trim().toLowerCase()
     const list = products.filter(
-      (p) => (category === 'All' || p.category === category) && test(p.price) && (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q)),
+      (p) => (category === 'All' || (category === WISH ? state.wishlist.includes(p.id) : p.category === category)) && test(p.price) && (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q)),
     )
     if (sort === 'price-asc') list.sort((a, b) => a.price - b.price)
     if (sort === 'price-desc') list.sort((a, b) => b.price - a.price)
     if (sort === 'discount') list.sort((a, b) => discountPercent(b) - discountPercent(a))
     return list
-  }, [category, band, sort, query])
+  }, [category, band, sort, query, state.wishlist])
 
   const reset = () => { setCategory('All'); setBand('all'); setQuery(''); setSort('featured') }
 
@@ -93,6 +94,7 @@ export default function Listing() {
         <section className="controls" id="shop" aria-label="Filter and sort">
           <div className="chips" role="group" aria-label="Category">
             {CATEGORIES.map((c) => (<button key={c} type="button" className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>))}
+            <button type="button" className="chip" aria-pressed={category === WISH} onClick={() => setCategory(WISH)}>♥ Wishlist ({state.wishlist.length})</button>
           </div>
           <div className="controls__row">
             <div className="field search"><label htmlFor="q">Search</label><input id="q" className="input" type="search" placeholder="Try “boots” or “lunar”" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
@@ -109,8 +111,8 @@ export default function Listing() {
         ) : shown.length === 0 ? (
           <div className="empty">
             <svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="26" fill="#c6ff3d" stroke="#f6f4ff" strokeWidth="3" /><ellipse cx="60" cy="40" rx="48" ry="8" fill="none" stroke="#f6f4ff" strokeWidth="3" /></svg>
-            <h2>Nothing out here</h2>
-            <p className="sub">No products match those filters. Space is big, but not that big.</p>
+            <h2>{category === WISH && !state.wishlist.length ? 'Your wishlist is empty' : 'Nothing out here'}</h2>
+            <p className="sub">{category === WISH && !state.wishlist.length ? 'Tap the heart on any product to save it for later.' : 'No products match those filters. Space is big, but not that big.'}</p>
             <button type="button" className="btn" onClick={reset}>Clear filters</button>
           </div>
         ) : (

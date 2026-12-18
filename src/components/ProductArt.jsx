@@ -26,18 +26,19 @@ function hash(s) {
 }
 
 /** Original poster-style art generated from the product data: no image files to load or break. */
-export default function ProductArt({ product }) {
+export default function ProductArt({ product, view = 'front' }) {
   const uid = useId().replace(/:/g, '')
   const [bg, accent, item] = product.art
   const h = hash(product.id)
-  const px = 36 + (h % 4) * 38
+  const detail = view === 'detail'
+  const px = detail ? 200 - (36 + (h % 4) * 38) : 36 + (h % 4) * 38
   const py = 30 + ((h >> 3) % 3) * 30
   const r = 30 + (h % 3) * 8
   const tilt = -25 + (h % 5) * 12
   const stars = Array.from({ length: 14 }, (_, i) => ({ x: ((h * (i + 3) * 37) % 196) + 2, y: ((h * (i + 5) * 53) % 190) + 2, s: (i % 3) + 1, o: 0.35 + (i % 4) * 0.15 }))
   const icon = ICONS[product.icon] || ICONS.rock
   return (
-    <svg viewBox="0 0 200 200" role="img" aria-label={`${product.brand} ${product.name}`} preserveAspectRatio="xMidYMid slice">
+    <svg viewBox="0 0 200 200" role="img" aria-label={detail ? `${product.name}, close-up view` : `${product.brand} ${product.name}`} preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id={`${uid}bg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={bg} />
@@ -63,8 +64,13 @@ export default function ProductArt({ product }) {
       <circle cx={px} cy={py} r={r} fill={`url(#${uid}planet)`} />
       <ellipse cx={px} cy={py} rx={r + 24} ry="8" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2.5" transform={`rotate(${tilt} ${px} ${py})`} />
       <circle cx="100" cy="112" r="82" fill={`url(#${uid}glow)`} />
-      <ellipse cx="100" cy="178" rx="52" ry="7" fill="#000" opacity=".4" />
-      <g fill={item} stroke="#0a0918" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">{icon}</g>
+      {!detail && <ellipse cx="100" cy="178" rx="52" ry="7" fill="#000" opacity=".4" />}
+      <g transform={detail ? 'translate(100 100) scale(1.45) translate(-100 -108)' : undefined} fill={item} stroke="#0a0918" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">{icon}</g>
+      {detail && (
+        <text x="100" y="190" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700" fill="#fff" opacity=".9">
+          {`${product.variants.label}: ${product.variants.options.slice(0, 4).join(" · ")}`.slice(0, 38)}
+        </text>
+      )}
     </svg>
   )
 }
