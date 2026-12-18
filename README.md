@@ -27,9 +27,12 @@ Vite's bundler is pinned to Rollup's WebAssembly build (`rollup` is aliased to `
 
 - Pick any product, choose a variant, open the bag from the header.
 - Coupons: `SAVE15` (15% off up to 300, minimum order 999), `WELCOME200` (flat 200, minimum 1,499), `SPACEJUNK500` (flat 500, minimum 4,000). `NOVEMBER25` is expired and shows under Unavailable.
-- Card: any number starting with 4 (Visa), 51 to 55 or 2221 to 2720 (Mastercard), or 60, 65, 81, 82, 508 (RuPay), 16 digits, a future expiry and any 3-digit CVV. Example: `4111 1111 1111 1111`.
+- Card: the saved demo card (Visa ending 4242) needs only a 3-digit CVV. Choose "Use a different card" to type one: any number starting with 4 (Visa), 51 to 55 or 2221 to 2720 (Mastercard), or 60, 65, 81, 82, 508 (RuPay), 16 digits, a future expiry and any 3-digit CVV. Example: `4111 1111 1111 1111`.
 - UPI: any `name@bank` ID. The ID `fail@upi` simulates a failed payment so the retry path can be seen.
 - Cash on delivery is available only when the amount payable is under 5,000.
+- Delivery slot: pick one of three days and a time window; the choice appears on the receipt.
+- The payment methods can be switched with the arrow keys, and the last method you used is remembered.
+- Card images swipe on touch screens, change on hover on desktop, and have dots for keyboard and mouse. The heart saves a product; the Wishlist chip filters to saved products.
 
 ## Rules the app follows
 
@@ -57,9 +60,14 @@ src/
 
 ## Accessibility
 
-Form fields have labels and error messages tied to them, focus is always visible, the variant picker is a native modal dialog (focus is trapped, Escape closes it, focus returns to the button), the bag count is announced as it changes, and motion is switched off for people who prefer reduced motion. Interactive targets are at least 32 pixels, most 40 to 46.
+Form fields have labels and error messages tied to them, focus is always visible, the variant picker is a native modal dialog (focus is trapped, Escape closes it, focus returns to the button), the bag count is announced as it changes, and motion is switched off for people who prefer reduced motion. Buttons, chips, steppers and form fields are at least 44 pixels tall (the image dots are 28). Text and control colours were checked by calculation against WCAG AA contrast, and focused elements are scrolled clear of the sticky header and bars.
+
+## Screenshots
+
+All five screens at desktop (1440 px) and phone (390 px) widths are in the `screenshots` folder.
 
 ## Notes
 
+- The site is deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`: it runs the tests, builds, and publishes `dist`.
 - Product pictures are generated as SVG from each product's data, so there are no image files to load or break.
 - Checkout, bag and coupon screens redirect sensibly: an empty bag cannot reach checkout, and a finished order cannot be paid twice by pressing Back.

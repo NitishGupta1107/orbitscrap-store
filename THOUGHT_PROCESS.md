@@ -15,6 +15,7 @@ Because the shop sells odd objects, I made the product pictures myself: small po
 - **A coupon can stop qualifying.** If a shopper lowers a quantity below a coupon's minimum, the bag says so and the discount disappears everywhere instead of silently staying.
 - **Checkout is built around trust.** The amount is always visible (side panel on desktop, a bar pinned to the bottom on phones), Pay stays disabled until the chosen method is valid and says why, a processing screen blocks double taps, and a failed UPI payment explains that nothing was charged and offers a retry.
 - **Native elements first.** The variant picker is a native `dialog`, option choices are real radio buttons, selects are real selects. That gave focus handling and keyboard support without extra code.
+- **Optional extras were added after the must-haves.** Search, wishlist, undo, saved demo card, delivery slots, image swipe and hover, keyboard navigation of payment methods and receipt sharing were all built only after every required behaviour worked and was tested.
 - **No dependencies beyond React.** A tiny hash router and a reducer in one context were enough for five screens, and keep the code easy to explain line by line.
 - **Persisted state is sanitised on load.** Anything in storage that no longer matches the catalogue is dropped, so an old cart cannot crash the app. Card details are never persisted.
 
@@ -28,7 +29,7 @@ Because the shop sells odd objects, I made the product pictures myself: small po
 ## With more time
 
 - Keep the end-to-end flow as automated browser tests.
-- Real product photography with image swipe on the cards.
-- Saved cards (masked), a delivery slot picker and remembering the last payment method per shopper.
-- A screen-reader pass and an automated contrast check.
+- Real product photography (the swipe and hover gallery on each card is ready for it).
+- Real saved cards and a per-shopper account, instead of one demo card and browser storage.
+- A screen-reader pass, and the contrast check run automatically in CI.
 - Per-variant stock and pricing, and a proper order history page.
