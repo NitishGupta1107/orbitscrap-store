@@ -1,12 +1,21 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 
-const subscribe = (cb) => {
-  window.addEventListener('hashchange', cb)
-  return () => window.removeEventListener('hashchange', cb)
+// The "page" is whatever comes after # in the address bar, e.g. #/bag -> "/bag".
+// Using the hash means no server setup is needed, so it also works on GitHub Pages.
+const currentPath = () => window.location.hash.replace(/^#/, '') || '/'
+
+// Returns the current path and re-renders the app whenever the hash changes.
+export function useRoute() {
+  const [path, setPath] = useState(currentPath)
+  useEffect(() => {
+    const onChange = () => setPath(currentPath())
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  return path
 }
-const read = () => window.location.hash.replace(/^#/, '') || '/'
 
-export const useRoute = () => useSyncExternalStore(subscribe, read)
+// Go to another page.
 export const navigate = (path) => {
   window.location.hash = path
 }

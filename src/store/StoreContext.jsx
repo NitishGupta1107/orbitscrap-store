@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react'
+import { createContext, useContext, useEffect, useReducer } from 'react'
 import products from '../data/products.json'
 import coupons from '../data/coupons.json'
 import { loadStored, saveStored } from '../lib/storage.js'
@@ -19,7 +19,16 @@ export const SAMPLE_ADDRESS = {
 }
 const METHODS = ['upi', 'card', 'netbanking', 'cod']
 
-/** Rebuilds state from storage, dropping anything that no longer matches the catalogue. */
+/*
+  How the store works, in short:
+  1. state holds everything the shopper did (bag, coupon, wishlist, addresses, last order).
+  2. A screen calls dispatch({ type: 'add', ... }) to say what happened.
+  3. reducer(state, action) returns the new state.
+  4. The new state is saved to localStorage, so a refresh keeps the bag.
+  5. lines and totals are worked out from the state on every render, so every screen shows the same numbers.
+*/
+
+/** Builds the starting state from localStorage, ignoring anything that is no longer valid (unknown product, bad quantity). */
 function initState() {
   const raw = loadStored() || {}
   const merged = new Map()
@@ -140,43 +149,37 @@ const Ctx = createContext(null)
 export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, initState)
 
+  // Save to localStorage after every change (everything except the toast message).
   useEffect(() => {
     const { toast: _t, ...persisted } = state
     saveStored(persisted)
   }, [state])
 
-  const lines = useMemo(
-    () => state.bag.map((i) => ({ ...i, key: lineKey(i.productId, i.variant), product: productsById[i.productId] })),
-    [state.bag],
-  )
+  // Each bag item together with its product details.
+  const lines = state.bag.map((i) => ({ ...i, key: lineKey(i.productId, i.variant), product: productsById[i.productId] }))
   const coupon = state.couponCode ? couponsByCode[state.couponCode] : null
-  const totals = useMemo(() => computeTotals(lines, coupon), [lines, coupon])
+  // Every amount on every screen comes from this one function.
+  const totals = computeTotals(lines, coupon)
 
   /** Applies a coupon typed by the shopper or chosen from the list. Returns { ok, message }. */
-  const tryApplyCoupon = useCallback(
-    (rawCode) => {
-      const code = (rawCode || '').trim().toUpperCase()
-      if (!code) return { ok: false, message: 'Enter a coupon code' }
-      const c = couponsByCode[code]
-      if (!c) return { ok: false, message: `"${code}" is not a valid code. Check the spelling and try again.` }
-      const r = evaluateCoupon(c, totals.subtotal)
-      if (!r.ok) {
-        const message =
-          r.code === 'min'
-            ? `${code} needs a minimum order of ${rupee(c.minOrder)}. ${r.reason}.`
-            : `${code} has expired. ${r.reason}.`
-        return { ok: false, message }
-      }
-      dispatch({ type: 'applyCoupon', code })
-      return { ok: true, message: `${code} applied. You save ${rupee(r.discount)}.` }
-    },
-    [totals.subtotal],
-  )
+  const tryApplyCoupon = (rawCode) => {
+    const code = (rawCode || '').trim().toUpperCase()
+    if (!code) return { ok: false, message: 'Enter a coupon code' }
+    const c = couponsByCode[code]
+    if (!c) return { ok: false, message: `"${code}" is not a valid code. Check the spelling and try again.` }
+    const r = evaluateCoupon(c, totals.subtotal)
+    if (!r.ok) {
+      const message =
+        r.code === 'min'
+          ? `${code} needs a minimum order of ${rupee(c.minOrder)}. ${r.reason}.`
+          : `${code} has expired. ${r.reason}.`
+      return { ok: false, message }
+    }
+    dispatch({ type: 'applyCoupon', code })
+    return { ok: true, message: `${code} applied. You save ${rupee(r.discount)}.` }
+  }
 
-  const value = useMemo(
-    () => ({ state, dispatch, lines, totals, coupon, tryApplyCoupon }),
-    [state, lines, totals, coupon, tryApplyCoupon],
-  )
+  const value = { state, dispatch, lines, totals, coupon, tryApplyCoupon }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
