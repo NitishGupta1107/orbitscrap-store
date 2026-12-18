@@ -1,4 +1,18 @@
 import { useId } from 'react'
+import earth from '../assets/space/earth.jpg'
+import jupiter from '../assets/space/jupiter.jpg'
+import saturn from '../assets/space/saturn.jpg'
+import carina from '../assets/space/carina.jpg'
+import pillars from '../assets/space/pillars.jpg'
+
+// NASA images, public domain. Each product gets one as its backdrop (credited in the README).
+const PHOTOS = [
+  { src: earth, alt: 'Earth' },
+  { src: pillars, alt: 'the Pillars of Creation' },
+  { src: carina, alt: 'the Carina Nebula' },
+  { src: jupiter, alt: 'Jupiter' },
+  { src: saturn, alt: 'Saturn' },
+]
 
 const ICONS = {
   jar: (<><rect x="62" y="44" width="76" height="24" rx="6" /><path d="M66 68 H134 V160 Q134 172 122 172 H78 Q66 172 66 160 Z" /><rect x="76" y="94" width="48" height="36" rx="6" fill="#fff" fillOpacity=".85" /></>),
@@ -25,18 +39,18 @@ function hash(s) {
   return h
 }
 
-/** Original poster-style art generated from the product data: no image files to load or break. */
+/** Product art: the product drawn in code over a NASA photograph backdrop, so there are no per-product image files to load or break. */
 export default function ProductArt({ product, view = 'front' }) {
   const uid = useId().replace(/:/g, '')
   const [bg, accent, item] = product.art
   const h = hash(product.id)
   const detail = view === 'detail'
-  const px = detail ? 200 - (36 + (h % 4) * 38) : 36 + (h % 4) * 38
-  const py = 30 + ((h >> 3) % 3) * 30
-  const r = 30 + (h % 3) * 8
-  const tilt = -25 + (h % 5) * 12
-  const stars = Array.from({ length: 14 }, (_, i) => ({ x: ((h * (i + 3) * 37) % 196) + 2, y: ((h * (i + 5) * 53) % 190) + 2, s: (i % 3) + 1, o: 0.35 + (i % 4) * 0.15 }))
   const icon = ICONS[product.icon] || ICONS.rock
+  const photo = PHOTOS[h % PHOTOS.length]
+  // The close-up view shows a different, zoomed part of the same photo.
+  const zoom = detail ? 1.7 : 1
+  const ox = detail ? -(40 + (h % 3) * 30) : 0
+  const oy = detail ? -(30 + ((h >> 2) % 3) * 30) : 0
   return (
     <svg viewBox="0 0 200 200" role="img" aria-label={detail ? `${product.name}, close-up view` : `${product.brand} ${product.name}`} preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -48,23 +62,19 @@ export default function ProductArt({ product, view = 'front' }) {
           <stop offset="0" stopColor="#0a0918" stopOpacity=".05" />
           <stop offset="1" stopColor="#0a0918" stopOpacity=".72" />
         </linearGradient>
-        <radialGradient id={`${uid}planet`} cx=".32" cy=".3" r=".85">
-          <stop offset="0" stopColor="#fff" stopOpacity=".75" />
-          <stop offset=".35" stopColor={accent} />
-          <stop offset="1" stopColor={accent} stopOpacity=".55" />
-        </radialGradient>
         <radialGradient id={`${uid}glow`} cx=".5" cy=".55" r=".5">
           <stop offset="0" stopColor={item} stopOpacity=".4" />
           <stop offset="1" stopColor={item} stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="200" height="200" fill={`url(#${uid}bg)`} />
+      <image href={photo.src} x={ox} y={oy} width={200 * zoom} height={200 * zoom} preserveAspectRatio="xMidYMid slice" />
+      <rect width="200" height="200" fill={bg} opacity=".28" />
       <rect width="200" height="200" fill={`url(#${uid}night)`} />
-      {stars.map((s, i) => (<circle key={i} cx={s.x} cy={s.y} r={s.s * 0.6} fill="#fff" opacity={s.o} />))}
-      <circle cx={px} cy={py} r={r} fill={`url(#${uid}planet)`} />
-      <ellipse cx={px} cy={py} rx={r + 24} ry="8" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2.5" transform={`rotate(${tilt} ${px} ${py})`} />
       <circle cx="100" cy="112" r="82" fill={`url(#${uid}glow)`} />
       {!detail && <ellipse cx="100" cy="178" rx="52" ry="7" fill="#000" opacity=".4" />}
+      {/* White sticker outline first, so dark products stay visible on dark photos. */}
+      <g transform={detail ? 'translate(100 100) scale(1.45) translate(-100 -108)' : undefined} fill="#fff" stroke="#fff" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">{icon}</g>
       <g transform={detail ? 'translate(100 100) scale(1.45) translate(-100 -108)' : undefined} fill={item} stroke="#0a0918" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">{icon}</g>
       {detail && (
         <text x="100" y="190" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700" fill="#fff" opacity=".9">
