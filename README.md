@@ -62,7 +62,7 @@ src/
 
 ## Accessibility
 
-Form fields have labels and error messages tied to them, focus is always visible, the variant picker is a native modal dialog (focus is trapped, Escape closes it, focus returns to the button), the bag count is announced as it changes, and motion is switched off for people who prefer reduced motion. Buttons, chips, steppers and form fields are at least 44 pixels tall (the image dots are 28). Text and control colours were checked by calculation against WCAG AA contrast, and focused elements are scrolled clear of the sticky header and bars.
+Form fields have labels and error messages tied to them, focus is always visible, the variant picker is a native modal dialog (focus is trapped, Escape closes it, focus returns to the button), the bag count is announced as it changes, and motion is switched off for people who prefer reduced motion. Buttons, chips, steppers and form fields are at least 44 pixels tall (the image dots are 28). Text and control colours were checked by calculation against WCAG AA contrast, and focused elements are scrolled clear of the sticky header and bars. An automated audit (axe-core) found no violations on 18 screen states (every screen, at phone and desktop width). It is not a substitute for testing with a real screen reader, which was not done.
 
 ## Screenshots
 
@@ -71,5 +71,5 @@ All five screens at desktop (1440 px) and phone (390 px) widths are in the `scre
 ## Notes
 
 - The site is deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`: it runs the tests, builds, and publishes `dist`.
-- Product pictures are generated as SVG from each product's data, so there are no image files to load or break.
+- Product pictures are the product drawn as SVG over a real NASA photograph (Earth, Jupiter, Saturn, the Pillars of Creation, the Carina Nebula). NASA images are public domain. The five photos are bundled in the app (about 290 KB in total), so nothing is fetched from another site.
 - Checkout, bag and coupon screens redirect sensibly: an empty bag cannot reach checkout, and a finished order cannot be paid twice by pressing Back.
