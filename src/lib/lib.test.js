@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { fmt, rupee } from './money.js'
 import { computeTotals, evaluateCoupon } from './pricing.js'
-import { detectCardBrand, formatCardNumber, validateCard, validateUpi, validatePayment } from './payment.js'
+import { detectCardBrand, formatCardNumber, validateCard, validateSavedCard, validateUpi, validatePayment } from './payment.js'
 import coupons from '../data/coupons.json'
 import products from '../data/products.json'
 
@@ -110,5 +110,18 @@ describe('payment', () => {
     expect(validatePayment('cod', {}).valid).toBe(true)
     expect(validatePayment('netbanking', { bank: '' }).valid).toBe(false)
     expect(validatePayment('netbanking', { bank: 'HDFC Bank' }).valid).toBe(true)
+  })
+})
+
+describe('saved card', () => {
+  it('only needs a valid CVV', () => {
+    expect(validateSavedCard({ cvv: '123' })).toEqual({})
+    expect(validateSavedCard({ cvv: '' }).cvv).toBeTruthy()
+    expect(validateSavedCard({ cvv: '12' }).cvv).toBeTruthy()
+  })
+  it('is used by validatePayment when the card is marked saved', () => {
+    expect(validatePayment('card', { card: { saved: true, cvv: '123' } }).valid).toBe(true)
+    expect(validatePayment('card', { card: { saved: true, cvv: '' } }).valid).toBe(false)
+    expect(validatePayment('card', { card: { saved: false, number: '', expiry: '', cvv: '123', name: '' } }).valid).toBe(false)
   })
 })

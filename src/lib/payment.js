@@ -50,6 +50,13 @@ export function validateCard({ number, expiry, cvv, name }, now = new Date()) {
   return errors
 }
 
+export function validateSavedCard({ cvv }) {
+  const errors = {}
+  if (!cvv) errors.cvv = 'Enter the 3-digit CVV'
+  else if (!/^\d{3}$/.test(cvv)) errors.cvv = 'CVV is 3 digits'
+  return errors
+}
+
 export function validateUpi({ app, id }) {
   const errors = {}
   const trimmed = (id || '').trim()
@@ -65,7 +72,7 @@ export function validateUpi({ app, id }) {
 export function validatePayment(method, { upi, card, bank }, now = new Date()) {
   let errors = {}
   if (method === 'upi') errors = validateUpi(upi)
-  else if (method === 'card') errors = validateCard(card, now)
+  else if (method === 'card') errors = card.saved ? validateSavedCard(card) : validateCard(card, now)
   else if (method === 'netbanking') {
     if (!bank) errors.bank = 'Choose your bank'
   } else if (method !== 'cod') errors.method = 'Choose a payment method'
