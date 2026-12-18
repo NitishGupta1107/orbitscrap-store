@@ -1,5 +1,7 @@
 # ORBITSCRAP
 
+Live site: https://nitishgupta1107.github.io/orbitscrap-store/
+
 A five-screen shopping flow for an online store that sells salvaged space junk: product listing, bag, coupons, checkout and payment, and an order-placed screen. Everything is mocked: there is no backend and no real payment gateway.
 
 ## Stack
